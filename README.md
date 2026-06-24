@@ -1,166 +1,263 @@
+# 🧠 AI Interviewer System
 
-# 🧠 AI-Powered Technical Interview Prepper
-
-A full-stack application designed to simulate real-world technical interviews. It allows users to practice answering conceptual and coding questions verbally and programmatically, receiving instant, AI-driven feedback on their performance.
-
-## ✨ Key Features
-
-* **Customizable Interviews**: Select Role (MERN, Python, Data Science), Difficulty Level, and Interview Type (Oral vs. Coding Mix).
-* **Hybrid Input System**:
-* **🎙️ Voice Response**: Uses **OpenAI Whisper** to transcribe verbal answers for conceptual questions.
-* **💻 Code Editor**: Integrated **Monaco Editor** for solving coding challenges directly in the browser.
-
-
-* **AI Microservice Architecture**:
-* **Question Generation**: dynamically creates unique interview questions using **Ollama (Mistral)**.
-* **Smart Evaluation**: Analyzes both code logic and verbal transcription to provide a **Technical Score** and **Confidence Score**.
-
-
-* **Detailed Analytics**:
-* Session history with global scores.
-* Per-question breakdown showing user submission vs. ideal implementation.
-* Performance charts using **Chart.js**.
-
-
-* **Secure Authentication**: JWT-based user login and registration.
+An AI-powered interview preparation platform that simulates real technical interviews and provides intelligent feedback using Artificial Intelligence, Speech Recognition, and Large Language Models.
 
 ---
 
-## 🛠️ Tech Stack
+## 📌 Project Overview
 
-### **Frontend**
+The AI Interviewer System helps students and job seekers prepare for technical interviews by generating role-based interview questions, evaluating responses, and providing detailed feedback.
 
-* **Framework**: React (Vite)
-* **State Management**: Redux Toolkit
-* **Styling**: Tailwind CSS
-* **Editor**: `@monaco-editor/react`
-* **Visualization**: Chart.js / React-Chartjs-2
-* **Routing**: React Router Dom
-
-### **Backend (API Gateway)**
-
-* **Runtime**: Node.js
-* **Framework**: Express.js
-* **Database**: MongoDB (Mongoose)
-* **Authentication**: JSON Web Tokens (JWT) & bcryptjs
-
-### **AI Microservice**
-
-* **Runtime**: Python 3.9+
-* **Framework**: FastAPI
-* **LLM Engine**: Ollama (running `mistral` locally)
-* **Speech-to-Text**: OpenAI Whisper (`base.en` model)
-* **Audio Processing**: PyDub / FFMPEG
+The platform supports both conceptual and coding interviews, allowing users to answer questions through voice recordings or code submissions.
 
 ---
 
-## 🚀 Getting Started
+## ✨ Features
 
-### Prerequisites
+### 🔐 User Authentication
 
-1. **Node.js** (v16+) and **npm**.
-2. **Python** (v3.9+) and **pip**.
-3. **MongoDB**: Local instance or Atlas URI.
-4. **Ollama**: Installed and running locally.
-* Install from [ollama.com](https://ollama.com).
-* Pull the model: `ollama pull mistral`.
+* Secure Registration and Login
+* JWT-based Authentication
+* Protected Routes
 
+### 🎯 Customizable Interviews
 
-5. **FFmpeg**: Required for audio processing (should be in your system PATH).
+* Select Job Role
+* Choose Difficulty Level
+* Choose Interview Type
+* Generate AI-Based Questions
 
-### 1. Clone the Repository
+### 🎙️ Voice-Based Interviews
 
-```bash
-git clone https://github.com/siddhantsaxenaofficial/ai-interviewer.git
-cd ai-interviewer
+* Record Answers Using Microphone
+* Speech-to-Text Conversion using Whisper
+* Confidence Analysis
 
+### 💻 Coding Interviews
+
+* Integrated Monaco Code Editor
+* Coding Challenges
+* AI-Based Code Evaluation
+
+### 🤖 AI Evaluation
+
+* Question Generation using LLM
+* Technical Score Calculation
+* Confidence Score Calculation
+* Personalized Feedback
+
+### 📊 Performance Analytics
+
+* Session History
+* Detailed Question Analysis
+* Score Tracking
+* Performance Dashboard
+
+---
+
+## 🏗️ System Architecture
+
+User → React Frontend → Node.js Backend → FastAPI AI Service → MongoDB
+
+### Components
+
+#### Frontend
+
+Responsible for:
+
+* User Interface
+* Interview Screens
+* Audio Recording
+* Code Editor
+* Analytics Dashboard
+
+#### Backend
+
+Responsible for:
+
+* Authentication
+* Session Management
+* Database Operations
+* API Handling
+
+#### AI Service
+
+Responsible for:
+
+* Question Generation
+* Speech Transcription
+* Answer Evaluation
+* Score Generation
+
+#### Database
+
+Stores:
+
+* User Information
+* Interview Sessions
+* Questions
+* Answers
+* Feedback
+* Scores
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+* React.js
+* Redux Toolkit
+* Tailwind CSS
+* React Router
+* Monaco Editor
+* Chart.js
+
+### Backend
+
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+* JWT
+* Multer
+* Bcrypt.js
+
+### AI Service
+
+* FastAPI
+* Ollama
+* Whisper
+* FFmpeg
+* PyDub
+* Python
+
+---
+
+## 📂 Project Structure
+
+```text
+AI_INTERVIEWER
+│
+├── frontend
+│
+├── backend
+│
+├── ai-service
+│
+├── README.md
+│
+└── .gitignore
 ```
 
-### 2. Backend Setup (Node.js)
+---
+
+## 🚀 Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/sakshiranjankar/AI_INTERVIEWER.git
+cd AI_INTERVIEWER
+```
+
+---
+
+### Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+### Backend Setup
 
 ```bash
 cd backend
 npm install
-
-# Create a .env file
-echo "PORT=5000" > .env
-echo "MONGO_URI=your_mongodb_connection_string" >> .env
-echo "JWT_SECRET=your_jwt_secret" >> .env
-echo "NODE_ENV=development" >> .env
-
-# Run the server
-npm run server
-
-```
-
-### 3. AI Service Setup (Python)
-
-```bash
-cd ../ai_service
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install fastapi uvicorn ollama openai-whisper pydub python-dotenv
-
-# Create a .env file
-echo "AI_SERVICE_PORT=8000" > .env
-echo "OLLAMA_MODEL_NAME=mistral" >> .env
-
-# Run the microservice
-uvicorn main:app --reload --port 8000
-
-```
-
-### 4. Frontend Setup (React)
-
-```bash
-cd ../frontend
-npm install
-
-# Create a .env file
-echo "VITE_API_URL=http://localhost:5000/api" > .env
-
-# Run the frontend
 npm run dev
-
 ```
-### or shortcut
-
-```
-CLICK ON FOR-FIRST-TIME.BAT FILE AND RUN
-
-```
----
-
-## 📐 Architecture Overview
-
-The application follows a microservices-inspired architecture to separate heavy AI processing from the main application logic.
-
-1. **Client (React)**: Handles UI, Audio Recording, and Code Editing. Sends data to Node.js.
-2. **Node.js Server**: Acts as the API Gateway. Handles Auth, Database storage, and forwards AI tasks to the Python service.
-3. **Python Service**:
-* Receives `POST /generate-questions`.
-* Receives `POST /transcribe` (Audio -> Text).
-* Receives `POST /evaluate` (Text/Code -> Score/Feedback JSON).
-
-
-4. **Ollama**: The local LLM engine that powers the generation and evaluation logic.
 
 ---
 
-## 🤝 Contributing
+### AI Service Setup
 
-Contributions are welcome! Please fork the repository and submit a pull request.
+```bash
+cd ai-service
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+python main.py
+```
+
+---
+
+## ⚙️ Environment Variables
+
+### Backend (.env)
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+NODE_ENV=development
+```
+
+### AI Service (.env)
+
+```env
+AI_SERVICE_PORT=8000
+GROQ_API_KEY=your_api_key
+GROQ_MODEL=llama-3.1-8b-instant
+```
+
+---
+
+## 🔄 Workflow
+
+1. User logs into the system.
+2. User selects role and difficulty.
+3. AI generates interview questions.
+4. User answers using voice or code.
+5. Whisper converts speech into text.
+6. AI evaluates responses.
+7. Feedback and scores are generated.
+8. Results are stored in MongoDB.
+9. Dashboard displays analytics.
+
+---
+
+## 📈 Future Enhancements
+
+* Resume-Based Interview Generation
+* Video Interview Support
+* Real-Time Code Compilation
+* Multi-Language Support
+* Cloud Deployment
+* Advanced Analytics Dashboard
+
+---
+
+## 👩‍💻 Contributors
+
+* Sakshi Ranjankar
+* Mayuri Revane
+
+---
+
+## 👨‍🏫 Project Guide
+
+* Seema Bhuvan
+
+---
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+This project is developed for academic and learning purposes.
